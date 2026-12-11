@@ -16,8 +16,12 @@ fn compile_and_run_pipe_resource_usage() {
     builder.generate().unwrap().write_to_file(&generated).unwrap();
     let bindings = fs::read_to_string(&generated).unwrap();
     assert!(bindings.contains("pub struct pipe_resource_usage("));
-    let setter = bindings.lines().skip_while(|line| !line.contains("pub fn set_usage("))
-        .take(5).collect::<Vec<_>>().join("\n");
+    let setter = bindings.lines().enumerate()
+        .skip_while(|(_, line)| !line.contains("pub fn set_usage("))
+        .take(5)
+        .map(|(index, line)| format!("{:>5} | {line}", index + 1))
+        .collect::<Vec<_>>()
+        .join("\n");
     assert!(setter.contains("val: pipe_resource_usage"), "{setter}");
     println!("Generated setter:\n{setter}");
 
