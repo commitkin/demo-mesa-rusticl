@@ -16,11 +16,11 @@ The harness uses the Gallium header and its header dependencies byte-for-byte. I
 
 | Arm | Upstream rust-bindgen revision | Standalone producer |
 | --- | --- | --- |
-| Base | `9098393b8da1f53c6d353de7f5903180b3a1f8bb` | [43e3150](https://github.com/commitkin/demo-rust-bindgen/commit/43e3150419162eca90ec65471e676b6da389ff85) |
-| Candidate | `01d65d946ca11c77b1c2074404412499c16287f6` | [6e5a869](https://github.com/commitkin/demo-rust-bindgen/commit/6e5a86928a088dff283c3dbfca9bdd20fdf762f0) |
+| Base | `9098393b8da1f53c6d353de7f5903180b3a1f8bb` | [93ac88e](https://github.com/commitkin/demo-rust-bindgen/commit/93ac88ef9c5d9c9b5ca03098029476df9854d495) |
+| Candidate | `01d65d946ca11c77b1c2074404412499c16287f6` | [79b66c7](https://github.com/commitkin/demo-rust-bindgen/commit/79b66c73e26928d9c3f6b403e298abea83ee42a7) |
 | Fixed | `4348523dc31f872b1e1e363100b211cd30e7e1ae` | [5c70e89](https://github.com/commitkin/demo-rust-bindgen/commit/5c70e891ebb208e4fd6e9cc37a96014f420dba78) |
 
-The standalone packages copy the upstream `bindgen/` library, preserve its source, version and BSD license, expand the Cargo workspace dependency, lint, edition and MSRV settings, and bring the workspace README into the crate. Both pre-release historical revisions declare version 0.72.0. The merged fix declares 0.73.1. The consumer locks the published baseline for discovery and includes shlex 2 for the development snapshots. Commitkin replaces the registry bindgen with the actual packaged PR revisions. [Upstream source](https://github.com/rust-lang/rust-bindgen/commit/01d65d946ca11c77b1c2074404412499c16287f6)
+The standalone packages copy the upstream `bindgen/` library, preserve its source, version and BSD license, expand the Cargo workspace dependency, lint, edition and MSRV settings, and bring the workspace README into the crate. The base and candidate manifests spell one accented author character with a TOML Unicode escape, preserving the author string for registration. Both pre-release historical revisions declare version 0.72.0. The merged fix declares 0.73.1. The consumer locks the published baseline for discovery and includes shlex 2 for the development snapshots. Commitkin replaces the registry bindgen with the actual packaged PR revisions. [Upstream source](https://github.com/rust-lang/rust-bindgen/commit/01d65d946ca11c77b1c2074404412499c16287f6)
 
 ## Fixed control
 
