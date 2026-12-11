@@ -1,0 +1,12 @@
+[package]
+name = "mesa-rusticl-usage-replay"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[dev-dependencies]
+bindgen = { version = ">=0.72.0, <=0.73.1", features = ["__cli"] }
+# The upstream development snapshots already used shlex 2 at version 0.72.0.
+shlex = "=2.0.1"
+
