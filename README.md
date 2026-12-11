@@ -14,13 +14,17 @@ The harness uses the Gallium header and its header dependencies byte-for-byte. I
 
 ## Producer revisions
 
+Issue 3454 identifies `01d65d9`. Its exact parent `9098393` already emits the invalid cast. The production comparison therefore uses the first commit that changed this setter from transmute to a cast, `a502187`, and its immediate passing parent `0408333`. PR 3455 reverted both `a502187` and `01d65d9`. [Introducing diff](https://github.com/rust-lang/rust-bindgen/commit/a502187aa552e8edcaba07c84fc3744cf36550a2) · [Exact-parent production verification](https://github.com/commitkin/demo-mesa-rusticl/actions/runs/48840407375/job/150178528412)
+
 | Arm | Upstream rust-bindgen revision | Standalone producer |
 | --- | --- | --- |
-| Base | `9098393b8da1f53c6d353de7f5903180b3a1f8bb` | [93ac88e](https://github.com/commitkin/demo-rust-bindgen/commit/93ac88ef9c5d9c9b5ca03098029476df9854d495) |
-| Candidate | `01d65d946ca11c77b1c2074404412499c16287f6` | [79b66c7](https://github.com/commitkin/demo-rust-bindgen/commit/79b66c73e26928d9c3f6b403e298abea83ee42a7) |
+| Passing base | `04083330e4c05670ab175e9d05b4e375b3d47b5f` | [a1ad637](https://github.com/commitkin/demo-rust-bindgen/commit/a1ad637127ac7d39d4338310fb59843dee95e192) |
+| First bad setter | `a502187aa552e8edcaba07c84fc3744cf36550a2` | [e43f965](https://github.com/commitkin/demo-rust-bindgen/commit/e43f9652fc73e0508ed38731890bbeccd7664fb4) |
+| Parent of the commit named in issue 3454 (already fails) | `9098393b8da1f53c6d353de7f5903180b3a1f8bb` | [93ac88e](https://github.com/commitkin/demo-rust-bindgen/commit/93ac88ef9c5d9c9b5ca03098029476df9854d495) |
+| Commit named in issue 3454 (fails) | `01d65d946ca11c77b1c2074404412499c16287f6` | [79b66c7](https://github.com/commitkin/demo-rust-bindgen/commit/79b66c73e26928d9c3f6b403e298abea83ee42a7) |
 | Fixed | `4348523dc31f872b1e1e363100b211cd30e7e1ae` | [5c70e89](https://github.com/commitkin/demo-rust-bindgen/commit/5c70e891ebb208e4fd6e9cc37a96014f420dba78) |
 
-The standalone packages copy the upstream `bindgen/` library, preserve its source, version and BSD license, expand the Cargo workspace dependency, lint, edition and MSRV settings, and bring the workspace README into the crate. The base and candidate manifests spell one accented author character with a TOML Unicode escape, preserving the author string for registration. Both pre-release historical revisions declare version 0.72.0. The merged fix declares 0.73.1. The consumer locks the published baseline for discovery and includes shlex 2 for the development snapshots. Commitkin replaces the registry bindgen with the actual packaged PR revisions. [Upstream source](https://github.com/rust-lang/rust-bindgen/commit/01d65d946ca11c77b1c2074404412499c16287f6)
+The standalone packages copy the upstream `bindgen/` library, preserve its source, version and BSD license, expand the Cargo workspace dependency, lint, edition and MSRV settings, and bring the workspace README into the crate. The base and candidate manifests spell one accented author character with a TOML Unicode escape, preserving the author string for registration. All four pre-release revisions declare version 0.72.0. The merged fix declares 0.73.1. The consumer locks the published baseline for discovery and includes shlex 2 for the development snapshots. Commitkin replaces the registry bindgen with the actual packaged PR revisions. [Upstream source](https://github.com/rust-lang/rust-bindgen/commit/01d65d946ca11c77b1c2074404412499c16287f6)
 
 ## Fixed control
 

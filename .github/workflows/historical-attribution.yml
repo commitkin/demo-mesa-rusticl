@@ -1,0 +1,31 @@
+name: Check the revision named in issue 3454
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the pinned Rust and Clang toolchain
+        run: docker build --platform linux/amd64 -t mesa-toolchain - < replay/Dockerfile
+      - name: Test 9098393 and test 01d65d9 twice in fresh containers
+        shell: bash
+        run: |
+          set -euo pipefail
+          for producer in 93ac88ef9c5d9c9b5ca03098029476df9854d495 79b66c73e26928d9c3f6b403e298abea83ee42a7 79b66c73e26928d9c3f6b403e298abea83ee42a7; do
+            echo "Standalone producer $producer"
+            if docker run --rm -v "$PWD:/source:ro" mesa-toolchain bash /source/replay/fixed.sh "$producer" 0.72.0 >attempt.log 2>&1; then
+              cat attempt.log
+              exit 1
+            else
+              status=$?
+            fi
+            cat attempt.log
+            test "$status" -eq 101
+            grep -F 'rustc exercise.rs failed compiling fresh Mesa bindings:' attempt.log
+            grep -F 'pub fn set_usage(&mut self, val: pipe_resource_usage)' attempt.log
+            grep -F 'error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`' attempt.log
+          done
+
