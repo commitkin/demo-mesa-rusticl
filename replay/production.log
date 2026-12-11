@@ -1,0 +1,58 @@
+GitHub Actions job: https://github.com/commitkin/demo-mesa-rusticl/actions/runs/48841664317/job/150183001649
+Workflow commit: 7edae9a08084f0d436ac8499b51755de239f007c
+Job conclusion: success
+Selected production runner records. Failure text is JSON-decoded for readability.
+
+Base
+COMMITKIN_PACKAGE {"artifact": "4ff7cb6585eda67366eed6fa02a52ac27a149c73f3afdd38a2fdb4f549efa9cd", "installed": "4ff7cb6585eda67366eed6fa02a52ac27a149c73f3afdd38a2fdb4f549efa9cd", "dependencies": "0cd4ffcd193e190e79d4990d1076b9e076fafb83a8b5c5d7b20918f22568e090", "selected_version": "0.72.0"}
+Passed tests: 1
+
+Candidate, first attempt
+COMMITKIN_PACKAGE {"artifact": "8139398a0d55fce8ccc3e09ff515fe2498284606ccc7a39045c00c3919c609a5", "installed": "8139398a0d55fce8ccc3e09ff515fe2498284606ccc7a39045c00c3919c609a5", "dependencies": "0cd4ffcd193e190e79d4990d1076b9e076fafb83a8b5c5d7b20918f22568e090", "selected_version": "0.72.0"}
+Passed tests: 0
+rusticl::compile_and_run_pipe_resource_usage · libclang: Debian clang version 16.0.6 (++20231112084702+7cbf1a259152-1~exp1~20231112084757.16)
+Generated setter:
+ 1346 |     pub fn set_usage(&mut self, val: pipe_resource_usage) {
+ 1347 |         unsafe {
+ 1348 |             let val: u32 = val as _;
+ 1349 |             self._bitfield_2.set_const::<4usize, 4u8>(val as u64)
+ 1350 |         }
+
+thread 'compile_and_run_pipe_resource_usage' panicked at tests/rusticl.rs:37:9:
+rustc exercise.rs failed compiling fresh Mesa bindings:
+ 1346 |     pub fn set_usage(&mut self, val: pipe_resource_usage) {
+ 1347 |         unsafe {
+ 1348 |             let val: u32 = val as _;
+ 1349 |             self._bitfield_2.set_const::<4usize, 4u8>(val as u64)
+ 1350 |         }
+rusticl_mesa_bindings.rs:1348:28: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1368:28: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1396:34: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+error: aborting due to 3 previous errors
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+Candidate, second attempt
+COMMITKIN_PACKAGE {"artifact": "8139398a0d55fce8ccc3e09ff515fe2498284606ccc7a39045c00c3919c609a5", "installed": "8139398a0d55fce8ccc3e09ff515fe2498284606ccc7a39045c00c3919c609a5", "dependencies": "0cd4ffcd193e190e79d4990d1076b9e076fafb83a8b5c5d7b20918f22568e090", "selected_version": "0.72.0"}
+Passed tests: 0
+rusticl::compile_and_run_pipe_resource_usage · libclang: Debian clang version 16.0.6 (++20231112084702+7cbf1a259152-1~exp1~20231112084757.16)
+Generated setter:
+ 1346 |     pub fn set_usage(&mut self, val: pipe_resource_usage) {
+ 1347 |         unsafe {
+ 1348 |             let val: u32 = val as _;
+ 1349 |             self._bitfield_2.set_const::<4usize, 4u8>(val as u64)
+ 1350 |         }
+
+thread 'compile_and_run_pipe_resource_usage' panicked at tests/rusticl.rs:37:9:
+rustc exercise.rs failed compiling fresh Mesa bindings:
+ 1346 |     pub fn set_usage(&mut self, val: pipe_resource_usage) {
+ 1347 |         unsafe {
+ 1348 |             let val: u32 = val as _;
+ 1349 |             self._bitfield_2.set_const::<4usize, 4u8>(val as u64)
+ 1350 |         }
+rusticl_mesa_bindings.rs:1348:28: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1368:28: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1396:34: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+error: aborting due to 3 previous errors
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

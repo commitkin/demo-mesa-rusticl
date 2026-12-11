@@ -1,0 +1,53 @@
+Fixed producer 4348523
+https://github.com/commitkin/demo-mesa-rusticl/actions/runs/48841428921/job/150182162721
+Consumer 7edae9a08084f0d436ac8499b51755de239f007c
+libclang: Debian clang version 16.0.6 (++20231112084702+7cbf1a259152-1~exp1~20231112084757.16)
+Generated setter:
+ 1379 |     pub fn set_usage(&mut self, val: pipe_resource_usage) {
+ 1380 |         unsafe {
+ 1381 |             let val: u32 = ::std::mem::transmute(val);
+ 1382 |             self._bitfield_2.set_const::<4usize, 4u8>(val as u64)
+ 1383 |         }
+Compiled the generated setter and ran Mesa's staging and immutable usage calls.
+test compile_and_run_pipe_resource_usage ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+Historical attribution: the exact parent of 01d65d9 and 01d65d9 twice
+https://github.com/commitkin/demo-mesa-rusticl/actions/runs/48841437712/job/150182197826
+
+Standalone producer 93ac88ef9c5d9c9b5ca03098029476df9854d495
+rustc exercise.rs failed compiling fresh Mesa bindings:
+ 1364 |     pub fn set_usage(&mut self, val: pipe_resource_usage) {
+ 1365 |         unsafe {
+ 1366 |             let val: u32 = val as _;
+ 1367 |             self._bitfield_2.set_const::<4usize, 4u8>(val as u64)
+ 1368 |         }
+rusticl_mesa_bindings.rs:1366:28: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1386:28: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1414:34: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+error: aborting due to 3 previous errors
+
+Standalone producer 79b66c73e26928d9c3f6b403e298abea83ee42a7
+rustc exercise.rs failed compiling fresh Mesa bindings:
+ 1352 |     pub fn set_usage(&mut self, val: pipe_resource_usage) {
+ 1353 |         let val: u32 = val as _;
+ 1354 |         self._bitfield_2.set_const::<4usize, 4u8>(val as u64)
+ 1355 |     }
+ 1356 |     #[inline]
+rusticl_mesa_bindings.rs:1353:24: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1372:28: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1400:34: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+error: aborting due to 3 previous errors
+
+Standalone producer 79b66c73e26928d9c3f6b403e298abea83ee42a7
+rustc exercise.rs failed compiling fresh Mesa bindings:
+ 1352 |     pub fn set_usage(&mut self, val: pipe_resource_usage) {
+ 1353 |         let val: u32 = val as _;
+ 1354 |         self._bitfield_2.set_const::<4usize, 4u8>(val as u64)
+ 1355 |     }
+ 1356 |     #[inline]
+rusticl_mesa_bindings.rs:1353:24: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1372:28: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+rusticl_mesa_bindings.rs:1400:34: error[E0605]: non-primitive cast: `bindings::pipe_resource_usage` as `u32`: an `as` expression can only be used to convert between primitive types or to coerce to a specific trait object
+error: aborting due to 3 previous errors

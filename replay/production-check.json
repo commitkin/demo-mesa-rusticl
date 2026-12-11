@@ -1,0 +1,33 @@
+{
+  "pr": "https://github.com/commitkin/demo-rust-bindgen/pull/1",
+  "pr_head": "e43f9652fc73e0508ed38731890bbeccd7664fb4",
+  "pr_base": "a1ad637127ac7d39d4338310fb59843dee95e192",
+  "test_merge": "f24b9cf4b5987ecbba77189c353cc181d04f9490",
+  "app": {
+    "id": 2043789,
+    "slug": "commitkin",
+    "url": "https://github.com/apps/commitkin"
+  },
+  "check": {
+    "id": 150182977488,
+    "name": "Commitkin / downstream compatibility",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "e43f9652fc73e0508ed38731890bbeccd7664fb4",
+    "html_url": "https://github.com/commitkin/demo-rust-bindgen/runs/150182977488",
+    "details_url": "https://app.commitkin.com/runs/01a2663f-2bc2-788a-b7a0-e8c6ba297008",
+    "completed_at": "2026-12-11T17:57:47Z"
+  },
+  "summary": "A consumer passed on the base and produced a repeatable test or compiler failure on the proposed merge.",
+  "downstream_job": "https://github.com/commitkin/demo-mesa-rusticl/actions/runs/48841664317/job/150183001649",
+  "downstream_commit": "7edae9a08084f0d436ac8499b51755de239f007c",
+  "command": [
+    "cargo",
+    "test",
+    "--test",
+    "rusticl"
+  ],
+  "registered_command_verification": "https://github.com/commitkin/demo-mesa-rusticl/actions/runs/48841270239/job/150181603211",
+  "fixed_control": "https://github.com/commitkin/demo-mesa-rusticl/actions/runs/48841428921/job/150182162721",
+  "later_revisions": "https://github.com/commitkin/demo-mesa-rusticl/actions/runs/48841437712/job/150182197826"
+}
