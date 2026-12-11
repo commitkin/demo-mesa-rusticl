@@ -3,7 +3,7 @@ set -euo pipefail
 # Run in a disposable checkout in the same toolchain image as the App.
 producer_sha=5c70e891ebb208e4fd6e9cc37a96014f420dba78
 mkdir /tmp/fixed-bindgen
-curl -fsSL "https://codeload.github.com/commitkin/demo-rust-bindgen/tar.gz/$producer_sha" |
+python3 -c 'import shutil, sys, urllib.request; shutil.copyfileobj(urllib.request.urlopen(sys.argv[1]), sys.stdout.buffer)' "https://codeload.github.com/commitkin/demo-rust-bindgen/tar.gz/$producer_sha" |
   tar xz -C /tmp/fixed-bindgen --strip-components=1
 cp -R /source /tmp/consumer
 cd /tmp/consumer
